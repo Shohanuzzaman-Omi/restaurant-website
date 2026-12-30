@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্বাদঘর — ঢাকায় গরম খাবার হোম ডেলিভারি | ক্যাশ অন ডেলিভারি</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="description" content="স্বাদঘর ডেমো রেস্টুরেন্ট ওয়েবসাইট — কাচ্চি, কাবাব, মাছ ও ডেজার্ট। মেনু, কার্ট, COD ও WhatsApp অর্ডারসহ।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf3e4;--paper:#fffaf0;--ink:#2b1a12;--mut:#7a5c4a;--terra:#c2410c;--terra2:#9a3412;--saff:#e8930c;--green:#1e4d3b;--line:#ecd9bd;--grad:linear-gradient(120deg,#e8930c,#c2410c 60%,#9a3412)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.serif{font-family:'Playfair Display',serif}
+.demo{background:var(--green);color:#fde9c8;font-size:13px;text-align:center;padding:7px 14px;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:rgba(251,243,228,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+.logo{font-family:'Playfair Display',serif;font-size:29px;font-weight:800}.logo span{color:var(--terra)}.logo small{display:block;font-family:'Hind Siliguri';font-size:10.5px;letter-spacing:.3em;color:var(--mut);font-weight:600;margin-top:-7px}
+.navlinks{display:flex;gap:28px;color:var(--mut);font-weight:600;font-size:15px}.navlinks a{position:relative;padding:4px 0}.navlinks a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad);transition:.3s}.navlinks a:hover{color:var(--terra2)}.navlinks a:hover:after{width:100%}
+.cartbtn{position:relative;border:0;background:var(--grad);color:#fff;border-radius:999px;padding:11px 22px;cursor:pointer;font-weight:700;box-shadow:0 8px 22px rgba(194,65,12,.35);transition:.25s}
+.cartbtn:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(194,65,12,.45)}
+.badge{position:absolute;top:-7px;right:-4px;background:var(--green);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.badge.pop{animation:pop .35s}@keyframes pop{40%{transform:scale(1.45)}}
+/* HERO — editorial split, arched plate */
+.hero{position:relative;padding:66px 0 78px;background:radial-gradient(640px 420px at 92% -10%,rgba(232,147,12,.32),transparent 60%),radial-gradient(520px 380px at -5% 30%,rgba(30,77,59,.16),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--terra2);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+.kicker:before,.kicker:after{content:"";width:34px;height:1.5px;background:var(--saff)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(40px,5.8vw,66px);line-height:1.14;margin:16px 0 16px;font-weight:800}
+h1 em{color:var(--terra);font-style:italic}
+.lead{color:var(--mut);font-size:18px;max-width:520px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:15px 30px;font-weight:700;transition:.25s}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(194,65,12,.4)}.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(194,65,12,.5)}
+.btn-g{background:transparent;color:var(--green);border:1.5px solid var(--green)}.btn-g:hover{background:var(--green);color:#fde9c8;transform:translateY(-3px)}
+.hero-meta{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}.hero-meta div b{font-family:'Playfair Display',serif;font-size:26px;display:block;color:var(--terra2)}.hero-meta span{color:var(--mut);font-size:13.5px}
+.archwrap{position:relative;max-width:470px;margin:0 auto;width:100%}
+.arch{border-radius:235px 235px 28px 28px;background:linear-gradient(170deg,#f6c453,#e8930c 45%,#c2410c);padding:14px;box-shadow:0 38px 80px rgba(154,52,18,.35)}
+.arch-in{border-radius:222px 222px 20px 20px;background:radial-gradient(340px 260px at 50% 18%,#fff3d6,#f3d9a4 70%);padding:44px 26px 30px;text-align:center;overflow:hidden;position:relative}
+.steam{animation:steam 2.6s ease-in-out infinite;transform-origin:center}@keyframes steam{50%{transform:translateY(-7px);opacity:.55}}
+.floatcard{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 18px;box-shadow:0 20px 44px rgba(90,45,10,.22);animation:floaty 6s ease-in-out infinite;font-size:14px}
+.floatcard b{display:block;font-size:16px;color:var(--terra2)}.floatcard span{color:var(--mut);font-size:12.5px}
+.fc1{top:12%;left:-34px}.fc2{bottom:8%;right:-26px;animation-delay:1.6s}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+/* ticker */
+.ticker{background:var(--green);color:#fde9c8;overflow:hidden;padding:13px 0}
+.ttrack{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;white-space:nowrap;font-weight:600;letter-spacing:.06em;font-size:14.5px}
+.ttrack b{color:var(--saff)}@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:76px 0}.eyebrow{color:var(--terra);letter-spacing:.2em;text-transform:uppercase;font-size:13px;font-weight:700;margin:0 0 8px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4.2vw,45px);line-height:1.22;margin:0 0 12px;font-weight:800}h2 em{color:var(--terra)}
+.sub{color:var(--mut);max-width:620px;margin:0 0 36px;font-size:16.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.3,1)}.reveal.in{opacity:1;transform:none}
+.center{text-align:center}.center .sub{margin-inline:auto}
+/* story strip */
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:30px;transition:.3s;position:relative;overflow:hidden}
+.scard:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:.4s}
+.scard:hover{transform:translateY(-7px);box-shadow:0 24px 48px rgba(120,60,15,.16)}.scard:hover:before{transform:scaleX(1)}
+.scard .num{font-family:'Playfair Display',serif;font-size:44px;font-weight:800;color:#f0d3a3;line-height:1}
+.scard b{display:block;font-size:19px;margin:10px 0 5px}.scard p{color:var(--mut);margin:0;font-size:15px}
+/* MENU toolbar */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:210px;position:relative}.search input{width:100%;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:14px 20px 14px 47px;outline:none;transition:.25s}
+.search input:focus{border-color:var(--saff);box-shadow:0 0 0 4px rgba(232,147,12,.16)}.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%)}
+select{background:var(--paper);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:13px 17px;outline:none;cursor:pointer;font-weight:600}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--mut);border-radius:999px;padding:9px 20px;cursor:pointer;transition:.25s;font-weight:700}
+.chip:hover{border-color:var(--saff);color:var(--terra2);transform:translateY(-2px)}.chip.on{background:var(--green);color:#fde9c8;border-color:var(--green);box-shadow:0 10px 24px rgba(30,77,59,.35)}
+/* dish cards — editorial, alternating arch thumbs */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:22px}
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:.35s;position:relative}
+.dish:hover{transform:translateY(-8px);box-shadow:0 30px 58px rgba(120,60,15,.2);border-color:#e8c48c}
+.plate{height:196px;display:grid;place-items:center;position:relative;overflow:hidden}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.plate .badge2,.plate .fav{z-index:3}.plate svg{transition:.5s}.dish:hover .plate svg{transform:scale(1.1) rotate(2deg)}
+.badge2{position:absolute;top:15px;left:15px;background:var(--green);color:#fde9c8;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 13px;z-index:2}
+.fav{position:absolute;top:13px;right:13px;z-index:2;width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:rgba(255,250,240,.92);color:var(--terra);cursor:pointer;font-size:17px;transition:.25s}
+.fav:hover{transform:scale(1.14)}.fav.on{background:var(--terra);color:#fff}
+.dbody{padding:21px}.dbody .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:700}
+.dbody h3{font-family:'Playfair Display',serif;margin:4px 0 4px;font-size:21px;line-height:1.3}
+.desc{color:var(--mut);font-size:14.5px;margin:0 0 11px;min-height:48px}
+.meta{display:flex;gap:14px;font-size:13.5px;color:var(--mut);flex-wrap:wrap}.meta .rate{color:#d97706;font-weight:700}
+.spice{color:var(--terra);letter-spacing:2px}
+.pricerow{display:flex;align-items:baseline;gap:9px;margin:13px 0 16px}.price{font-family:'Playfair Display',serif;font-size:27px;font-weight:800;color:var(--terra2)}
+.old{color:var(--mut);text-decoration:line-through}.serves{margin-left:auto;font-size:13px;color:var(--green);font-weight:700}
+.add{width:100%;border:0;border-radius:999px;padding:14px;font-weight:700;cursor:pointer;background:#fdf0d5;color:var(--terra2);border:1.5px solid #f0d3a3;transition:.25s}
+.add:hover{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 26px rgba(194,65,12,.35)}.add:active{transform:scale(.98)}
+.quick{width:100%;background:none;border:0;color:var(--mut);cursor:pointer;padding:9px 0 0;font-size:14px;font-weight:600}.quick:hover{color:var(--terra)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:56px 20px;border:1.5px dashed #e0c491;border-radius:26px;background:var(--paper)}
+/* set menu banner */
+.setmenu{border-radius:34px;padding:48px;background:radial-gradient(560px 300px at 95% 0%,rgba(232,147,12,.5),transparent),linear-gradient(125deg,#1e4d3b,#143527 65%);color:#f7ead2;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center;overflow:hidden}
+.setmenu h2{color:#fff}.setmenu h2 em{color:#f6c453}.setmenu p{color:#d8e6d5;margin:0 0 18px}
+.setlist{list-style:none;padding:0;margin:0 0 24px}.setlist li{padding:7px 0;border-bottom:1px dashed rgba(253,233,200,.28);display:flex;justify-content:space-between;gap:14px}
+.promo{display:inline-block;border:1.5px dashed #f6c453;border-radius:999px;padding:9px 22px;letter-spacing:.12em;font-weight:700;color:#fde9c8;cursor:pointer;background:rgba(232,147,12,.12);transition:.25s}
+.promo:hover{background:rgba(232,147,12,.28)}
+.count{display:flex;gap:11px;margin:4px 0 24px}.count div{background:rgba(0,0,0,.28);border:1px solid rgba(253,233,200,.3);border-radius:16px;min-width:72px;text-align:center;padding:10px 6px}
+.count b{font-family:'Playfair Display',serif;font-size:27px;display:block;line-height:1.15}.count span{font-size:12px;color:#d8e6d5}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gtile{border-radius:24px;min-height:190px;display:grid;place-items:center;position:relative;overflow:hidden;transition:.35s;cursor:default}
+.gtile:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 24px 48px rgba(120,60,15,.22)}
+.gtile svg{transition:.5s}.gtile:hover svg{transform:scale(1.14) rotate(-3deg)}
+.gtile span{position:absolute;bottom:14px;left:16px;background:rgba(43,26,18,.72);color:#fde9c8;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;backdrop-filter:blur(4px)}
+/* reviews */
+.revhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:9px}.arrow{width:47px;height:47px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--terra2);cursor:pointer;font-size:18px;transition:.25s}.arrow:hover{background:var(--terra);color:#fff;transform:scale(1.08)}
+.revtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}.revtrack::-webkit-scrollbar{display:none}
+.rev{min-width:min(360px,86vw);scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:29px;transition:.3s;position:relative}
+.rev:before{content:"“";font-family:'Playfair Display',serif;font-size:74px;color:#f0d3a3;position:absolute;top:2px;right:22px;line-height:1}
+.rev:hover{transform:translateY(-5px);box-shadow:0 24px 48px rgba(120,60,15,.16)}
+.rev .rate{color:#d97706}.rev p{margin:11px 0 18px;color:#4a3222}
+.person{display:flex;gap:12px;align-items:center}.ava{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-family:'Playfair Display',serif;font-size:19px}
+.person b{display:block;line-height:1.3}.person span{color:var(--mut);font-size:13.5px}
+/* hours + faq */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.hours{background:var(--green);color:#f7ead2;border-radius:30px;padding:36px;position:sticky;top:96px}
+.hours h3{font-family:'Playfair Display',serif;font-size:27px;margin:0 0 16px;color:#fff}
+.hours .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(253,233,200,.3)}
+.hours .row b{color:#f6c453}.open-now{display:inline-flex;gap:8px;align-items:center;background:rgba(246,196,83,.16);border:1px solid rgba(246,196,83,.5);border-radius:999px;padding:6px 15px;font-size:13.5px;font-weight:700;margin-bottom:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 9px #4ade80;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35}}
+.qa{border:1px solid var(--line);border-radius:20px;margin-bottom:12px;background:var(--paper);overflow:hidden;transition:.25s}
+.qa:hover{border-color:#e8c48c}
+.qa button{width:100%;background:none;border:0;color:var(--ink);text-align:left;padding:20px 23px;font-weight:700;font-size:16.5px;cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.qa .pm{color:var(--terra);font-size:23px;transition:.3s;flex:none}.qa.open .pm{transform:rotate(45deg)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}.qa .ans p{margin:0;padding:0 23px 21px;color:var(--mut)}
+.cta{border-radius:34px;padding:56px 34px;text-align:center;background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.cta h2{color:#fff}.cta p{opacity:.94;margin:0 auto 26px;max-width:540px}
+.cta .btn{background:#2b1a12;color:#fde9c8}.cta .btn:hover{transform:translateY(-3px)}
+footer{border-top:1px solid var(--line);padding:52px 0 112px;color:var(--mut);font-size:14.5px;background:#f6ead2}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}footer b{color:var(--ink);display:block;margin-bottom:11px}footer a{display:block;padding:3px 0}footer a:hover{color:var(--terra)}
+/* drawer/modal/toast */
+.overlay{position:fixed;inset:0;background:rgba(43,26,18,.58);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s;z-index:80}.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(445px,100vw);background:var(--paper);border-left:1px solid var(--line);z-index:90;transform:translateX(105%);transition:.4s cubic-bezier(.2,.8,.3,1);overflow-y:auto;padding:25px}
+.drawer.on{transform:none}.dhead{display:flex;justify-content:space-between;align-items:center}.dhead h3{margin:0;font-family:'Playfair Display',serif;font-size:25px}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:16px;transition:.25s}.x:hover{border-color:var(--terra);color:var(--terra);transform:rotate(90deg)}
+.citem{display:flex;gap:13px;border:1px solid var(--line);border-radius:19px;padding:13px;margin:12px 0;background:#fff}
+.citem .th{width:63px;height:63px;border-radius:15px;display:grid;place-items:center;flex:none}
+.citem b{font-size:15px;line-height:1.35;display:block}.citem .p{color:var(--terra2);font-weight:700}
+.qty{display:inline-flex;align-items:center;gap:11px;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:7px}
+.qty button{background:none;border:0;color:var(--terra2);cursor:pointer;font-size:17px;padding:2px 5px;font-weight:700}.rm{background:none;border:0;color:#dc2626;cursor:pointer;font-size:13.5px;padding:0;margin-left:10px}
+.field{margin:14px 0}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--ink);border-radius:15px;padding:12px 15px;outline:none;transition:.25s}
+.field input:focus,.field textarea:focus{border-color:var(--saff);box-shadow:0 0 0 4px rgba(232,147,12,.15)}
+.field.bad input,.field.bad textarea{border-color:#dc2626}.err{display:none;color:#dc2626;font-size:13px;margin-top:5px}.field.bad .err{display:block}
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:10px}.radio{border:1.5px solid var(--line);border-radius:16px;padding:13px;cursor:pointer;font-size:14px;transition:.25s;background:#fff}
+.radio.on{border-color:var(--terra);background:#fdf0d5}.radio b{display:block}
+.promorow{display:flex;gap:9px}.promorow input{flex:1;text-transform:uppercase}.promorow button{border:0;background:var(--green);color:#fde9c8;border-radius:15px;padding:0 20px;cursor:pointer;font-weight:700}
+.sum{border-top:1.5px dashed #e0c491;margin-top:18px;padding-top:15px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;padding:3.5px 0;color:var(--mut)}.sum .tot{color:var(--ink);font-size:19px;font-weight:800;border-top:1px solid var(--line);margin-top:9px;padding-top:12px}
+.sum .free{color:var(--green);font-weight:700}
+.place{width:100%;margin-top:16px;justify-content:center;font-size:17px}
+.codnote{text-align:center;color:var(--mut);font-size:13.5px;margin:11px 0 0}
+.success{display:none;border:1.5px solid #9ec7ae;background:#eef7f0;border-radius:21px;padding:21px;margin-top:18px}
+.success.on{display:block;animation:pop .4s}.success h4{margin:0 0 6px;color:var(--green);font-size:18px}.success p{margin:0 0 13px;color:#33523f;font-size:14.5px}
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fff}.sheet table{width:100%;border-collapse:collapse;min-width:520px;font-size:12.5px}
+.sheet th,.sheet td{padding:8px 10px;white-space:nowrap;text-align:left;border-bottom:1px solid #f1e2c6}.sheet th{background:#fdf0d5}
+.wa{display:flex;justify-content:center;background:#22c55e;color:#04150a;font-weight:700;border-radius:999px;padding:15px;transition:.25s}.wa:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,197,94,.35)}
+.copy{width:100%;margin-top:9px;background:none;border:1.5px solid var(--line);color:var(--mut);border-radius:999px;padding:11px;cursor:pointer;font-weight:600}.copy:hover{color:var(--terra2);border-color:var(--saff)}
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:.3s}
+.modal.on{opacity:1;pointer-events:auto}.mbox{background:var(--paper);border:1px solid var(--line);border-radius:30px;max-width:640px;width:100%;max-height:90dvh;overflow-y:auto;padding:32px;transform:translateY(22px) scale(.97);transition:.35s}
+.modal.on .mbox{transform:none}.mbox ul{color:var(--mut);padding-left:20px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);background:var(--ink);color:#fde9c8;font-weight:700;border-radius:999px;padding:13px 26px;z-index:120;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 18px 44px rgba(60,30,5,.4);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.stickybar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:10px}
+.stickybar a,.stickybar button{flex:1;text-align:center;border-radius:999px;padding:15px;font-weight:700;border:0;cursor:pointer;box-shadow:0 14px 32px rgba(90,45,10,.3)}
+.sb-wa{background:#22c55e;color:#04150a}.sb-cart{background:var(--grad);color:#fff}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}.story{grid-template-columns:1fr}.setmenu{grid-template-columns:1fr;padding:34px 26px}.gallery{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.hours{position:static}.fgrid{grid-template-columns:1fr 1fr}.navlinks{display:none}.fc1{left:2px}.fc2{right:2px}}
+@media(max-width:640px){section{padding:54px 0}.hero{padding:44px 0 54px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.plate{height:132px}.dbody{padding:15px}.dbody h3{font-size:16.5px}.desc{font-size:12.5px;min-height:60px}.price{font-size:20px}.old{font-size:13px}.serves{display:none}.add{padding:11px 6px;font-size:14px}.meta{font-size:12px;gap:8px}.stickybar{display:flex}.floatcard{padding:9px 13px;font-size:12.5px}.count div{min-width:62px}.radios{grid-template-columns:1fr}.hero-meta{gap:20px}}
+@media(max-width:400px){.desc{display:none}.gallery{grid-template-columns:1fr 1fr;gap:11px}.gtile{min-height:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
+</style>
+<meta name="author" content="Md Shohanuzzaman">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://shohanuzzaman-omi.github.io/portfolio/restaurant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Shohanuzzaman — Portfolio">
+<meta property="og:title" content="স্বাদঘর — ঢাকায় গরম খাবার হোম ডেলিভারি | ক্যাশ অন ডেলিভারি">
+<meta property="og:description" content="স্বাদঘর ডেমো রেস্টুরেন্ট ওয়েবসাইট — কাচ্চি, কাবাব, মাছ ও ডেজার্ট। মেনু, কার্ট, COD ও WhatsApp অর্ডারসহ।">
+<meta property="og:url" content="https://shohanuzzaman-omi.github.io/portfolio/restaurant.html">
+<meta property="og:image" content="https://shohanuzzaman-omi.github.io/portfolio/img-biryani.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="স্বাদঘর — ঢাকায় গরম খাবার হোম ডেলিভারি | ক্যাশ অন ডেলিভারি">
+<meta name="twitter:description" content="স্বাদঘর ডেমো রেস্টুরেন্ট ওয়েবসাইট — কাচ্চি, কাবাব, মাছ ও ডেজার্ট। মেনু, কার্ট, COD ও WhatsApp অর্ডারসহ।">
+<meta name="twitter:image" content="https://shohanuzzaman-omi.github.io/portfolio/img-biryani.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://shohanuzzaman-omi.github.io/portfolio/restaurant.html#webpage", "url": "https://shohanuzzaman-omi.github.io/portfolio/restaurant.html", "name": "স্বাদঘর — ঢাকায় গরম খাবার হোম ডেলিভারি | ক্যাশ অন ডেলিভারি", "description": "স্বাদঘর ডেমো রেস্টুরেন্ট ওয়েবসাইট — কাচ্চি, কাবাব, মাছ ও ডেজার্ট। মেনু, কার্ট, COD ও WhatsApp অর্ডারসহ।", "inLanguage": "bn", "isPartOf": {"@type": "WebSite", "@id": "https://shohanuzzaman-omi.github.io/portfolio/#website", "url": "https://shohanuzzaman-omi.github.io/portfolio/", "name": "Md Shohanuzzaman (Shohanuzzaman Omi) — Portfolio"}, "author": {"@type": "Person", "@id": "https://shohanuzzaman-omi.github.io/portfolio/#person", "name": "Md Shohanuzzaman", "alternateName": ["Shohanuzzaman", "Shohanuzzaman Omi"], "url": "https://shohanuzzaman-omi.github.io/portfolio/about.html"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://shohanuzzaman-omi.github.io/portfolio/img-biryani.jpg"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://shohanuzzaman-omi.github.io/portfolio/"}, {"@type": "ListItem", "position": 2, "name": "Restaurant website sample", "item": "https://shohanuzzaman-omi.github.io/portfolio/restaurant.html"}]}}</script>
+</head><body>
+<div class="demo">ডেমো স্যাম্পল ওয়েবসাইট — আপনার রেস্টুরেন্টের নাম, মেনু ও দাম বসিয়ে এমনই সাইট বানানো যাবে</div>
+<header><div class="wrap nav">
+<a class="logo" href="#">স্বাদ<span>ঘর</span><small>SHADGHOR KITCHEN</small></a>
+<nav class="navlinks"><a href="#menu">মেনু</a><a href="#setmenu">সেট মেনু</a><a href="#story">আমাদের গল্প</a><a href="#reviews">রিভিউ</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<button class="cartbtn" id="openCart" aria-label="অর্ডার কার্ট খুলুন">অর্ডার <span class="badge" id="badge">0</span></button>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<span class="kicker">মিরপুর • ঢাকা</span>
+<h1>মায়ের হাতের স্বাদ,<br><em>গরম গরম</em> দরজায়।</h1>
+<p class="lead">পুরান ঢাকার কাচ্চি, কয়লার কাবাব আর নদীর তাজা মাছ — প্রতিদিন সকালে বাজার, অর্ডারের পর রান্না। খাবার হাতে পেয়ে তারপর টাকা দিন।</p>
+<div class="btns"><a class="btn btn-p" href="#menu">মেনু দেখে অর্ডার করুন →</a><a class="btn btn-g" href="#setmenu">পরিবারের সেট মেনু</a></div>
+<div class="hero-meta">
+<div><b>4.9★</b><span>২,৩০০+ রিভিউ</span></div>
+<div><b>৩৫ মিনিট</b><span>গড় ডেলিভারি (মিরপুর)</span></div>
+<div><b data-count="18000">0</b><span>প্লেট পরিবেশিত</span></div>
+</div></div>
+<div class="archwrap">
+<div class="arch"><div class="arch-in">
+<img src="img-biryani.jpg" alt="স্পেশাল কাচ্চি বিরিয়ানি" style="width:100%;border-radius:180px 180px 20px 20px;aspect-ratio:4/3.4;object-fit:cover">
+<div class="serif" style="font-size:24px;font-weight:800">স্পেশাল কাচ্চি বিরিয়ানি</div>
+<div style="color:var(--mut);font-size:14.5px">খাসির মাংস • বাসমতি চাল • জাফরান</div>
+<div style="font-size:25px;font-weight:800;color:var(--terra2);margin-top:6px">৳380 <s style="color:var(--mut);font-size:16px">৳450</s></div>
+</div></div>
+<div class="floatcard fc1"><b>আজ খোলা আছে</b><span>সকাল ১১টা – রাত ১১টা</span></div>
+<div class="floatcard fc2"><b>৳800+ অর্ডারে</b><span>ডেলিভারি সম্পূর্ণ ফ্রি</span></div>
+</div></div></div>
+
+<div class="ticker" aria-hidden="true"><div class="ttrack" id="ttrack"></div></div>
+
+<section id="story"><div class="wrap">
+<p class="eyebrow center reveal">Our Story</p>
+<h2 class="center reveal">তিনটি প্রতিশ্রুতি, <em>প্রতিটি প্লেটে</em></h2>
+<p class="sub center reveal">২০১৬ সাল থেকে মিরপুরের পরিবারগুলোর ডাইনিং টেবিলে পৌঁছে যাচ্ছে আমাদের খাবার। কারণটা খুব সহজ।</p>
+<div class="story">
+<div class="scard reveal"><div class="num">০১</div><b>প্রতিদিন তাজা বাজার</b><p>ভোর ৫টায় কারওয়ান বাজার থেকে মাংস, মাছ আর সবজি। ফ্রিজে রাখা বাসি উপকরণ আমাদের রান্নাঘরে ঢোকে না।</p></div>
+<div class="scard reveal"><div class="num">০২</div><b>অর্ডারের পর রান্না</b><p>আগে থেকে রেঁধে রাখা খাবার গরম করে পাঠাই না। আপনার অর্ডার এলে তবেই চুলায় ওঠে, তাই ৩৫ মিনিট সময় চাই।</p></div>
+<div class="scard reveal"><div class="num">০৩</div><b>খেয়ে তারপর টাকা</b><p>ক্যাশ অন ডেলিভারি — খাবার হাতে পেয়ে, প্যাকেট দেখে তারপর পেমেন্ট। পছন্দ না হলে ফেরত, টাকা লাগবে না।</p></div>
+</div></div></section>
+
+<section id="menu" style="padding-top:8px"><div class="wrap">
+<p class="eyebrow reveal">Menu</p><h2 class="reveal">আজকের <em>মেনু</em></h2>
+<p class="sub reveal">খুঁজুন, ক্যাটাগরি বাছুন, ঝালের মাত্রা দেখে নিন — তারপর কার্টে যোগ করে COD-তে অর্ডার করুন।</p>
+<div class="toolbar">
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a5c4a" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="খুঁজুন — কাচ্চি, কাবাব, ইলিশ…" aria-label="খাবার খুঁজুন"></div>
+<select id="sort" aria-label="সাজান"><option value="pop">জনপ্রিয় আগে</option><option value="low">দাম: কম → বেশি</option><option value="high">দাম: বেশি → কম</option><option value="rate">রেটিং বেশি আগে</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="setmenu" style="padding-top:8px"><div class="wrap"><div class="setmenu reveal">
+<div>
+<p class="eyebrow" style="color:#f6c453">Family Set Menu</p>
+<h2>চারজনের পারিবারিক <em>সেট মেনু</em></h2>
+<p>শুক্রবারের দুপুর বা মেহমান এলে — এক অর্ডারেই পুরো টেবিল সাজানো। আজ রাত ১১টা পর্যন্ত প্রোমো কোডে আরও ১৫% ছাড় (সর্বোচ্চ ৳300)।</p>
+<div class="count" aria-label="অফার শেষ হতে বাকি সময়">
+<div><b id="ch">00</b><span>ঘণ্টা</span></div><div><b id="cm">00</b><span>মিনিট</span></div><div><b id="cs">00</b><span>সেকেন্ড</span></div>
+</div>
+<button class="promo" id="promoCopy" type="button">SHAD15 ⧉ কোড কপি করুন</button>
+</div>
+<div>
+<ul class="setlist">
+<li><span>কাচ্চি বিরিয়ানি (৪ জনের)</span><b>৳1,420</b></li>
+<li><span>চিকেন রোস্ট × ৪</span><b>৳640</b></li>
+<li><span>বোরহানি (১ লিটার)</span><b>৳220</b></li>
+<li><span>জর্দা / ফিরনি × ৪</span><b>৳320</b></li>
+<li style="border-bottom:0;font-size:18px"><span>সেট মেনু মোট</span><b style="color:#f6c453">৳2,199 <s style="opacity:.65;font-size:14px">৳2,600</s></b></li>
+</ul>
+<button class="btn btn-p" id="addSet" style="width:100%;justify-content:center">সেট মেনু কার্টে যোগ করুন</button>
+<p style="text-align:center;margin:12px 0 0;font-size:13.5px">ডেলিভারি ফ্রি • COD উপলব্ধ • ৪৫ মিনিটে পৌঁছাবে</p>
+</div></div></div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+<p class="eyebrow center reveal">From Our Kitchen</p>
+<h2 class="center reveal">রান্নাঘর থেকে <em>সোজা টেবিলে</em></h2>
+<p class="sub center reveal">প্রতিটি পদ নিজস্ব রেসিপিতে, নিজেদের মশলায়। ঝাল কম-বেশি চাইলে অর্ডারের নোটে লিখে দিন।</p>
+<div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="reviews" style="padding-top:8px"><div class="wrap">
+<div class="revhead"><div><p class="eyebrow reveal">Reviews</p><h2 class="reveal">খেয়ে যাঁরা <em>আবার এসেছেন</em></h2></div>
+<div class="arrows"><button class="arrow" id="revPrev" aria-label="আগের রিভিউ">←</button><button class="arrow" id="revNext" aria-label="পরের রিভিউ">→</button></div></div>
+<div class="revtrack" id="revtrack"></div>
+</div></section>
+
+<section id="faq" style="padding-top:8px"><div class="wrap"><div class="split">
+<div class="hours reveal">
+<span class="open-now"><span class="dot"></span><span id="openTxt">এখন খোলা আছে</span></span>
+<h3>খোলার সময় ও ঠিকানা</h3>
+<div class="row"><span>শনিবার – বৃহস্পতিবার</span><b>১১টা – রাত ১১টা</b></div>
+<div class="row"><span>শুক্রবার</span><b>১২:৩০ – রাত ১১টা</b></div>
+<div class="row"><span>ডেলিভারি এলাকা</span><b>মিরপুর ও আশপাশ</b></div>
+<div class="row" style="border-bottom:0"><span>ঠিকানা</span><b>মিরপুর ১০, ঢাকা</b></div>
+<a class="btn" style="background:#f6c453;color:#2b1a12;width:100%;justify-content:center;margin-top:22px" href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp-এ অর্ডার করুন</a>
+<p style="text-align:center;margin:12px 0 0;font-size:13.5px;color:#d8e6d5">01323-579979 • কল বা মেসেজ, দুটোই চলবে</p>
+</div>
+<div>
+<p class="eyebrow reveal">FAQ</p><h2 class="reveal">সাধারণ <em>জিজ্ঞাসা</em></h2>
+<p class="sub reveal" style="margin-bottom:26px">আরও কিছু জানার থাকলে WhatsApp-এ মেসেজ করুন।</p>
+<div id="faqBox"></div>
+</div></div></div></section>
+
+<section style="padding-top:8px"><div class="wrap"><div class="cta reveal">
+<h2>খিদে পেয়েছে? চুলা ইতিমধ্যে জ্বলছে।</h2>
+<p>মেনু থেকে পছন্দের পদ কার্টে যোগ করুন — গরম খাবার ৩৫–৪৫ মিনিটে আপনার দরজায়, টাকা দেবেন হাতে পেয়ে।</p>
+<a class="btn" href="#menu">মেনুতে ফিরে যান ↑</a>
+</div></div></section>
+
+<footer><div class="wrap fgrid">
+<div><a class="logo" href="#">স্বাদ<span>ঘর</span></a><p>মিরপুরের পারিবারিক রেস্টুরেন্ট। তাজা উপকরণ, অর্ডারের পর রান্না, সারা মিরপুরে হোম ডেলিভারি।</p></div>
+<div><b>মেনু</b><a href="#menu">সব পদ</a><a href="#setmenu">সেট মেনু</a><a href="#reviews">রিভিউ</a></div>
+<div><b>সাহায্য</b><a href="#faq">ডেলিভারি ও পেমেন্ট</a><a href="#faq">বড় অর্ডার / ক্যাটারিং</a><a href="#story">আমাদের গল্প</a></div>
+<div><b>যোগাযোগ</b><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp: 01323-579979</a><span>মিরপুর ১০, ঢাকা</span><span>প্রতিদিন ১১টা – রাত ১১টা</span></div>
+</div><p style="margin-top:10px;font-size:13px;opacity:.85"><a href="./">Portfolio</a> · <a href="about.html">About the developer — Md Shohanuzzaman</a></p></footer>
+
+<div class="stickybar">
+<a class="sb-wa" href="https://wa.me/8801323579979?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener">WhatsApp অর্ডার</a>
+<button class="sb-cart" id="openCart2">কার্ট দেখুন (<span id="badge2">0</span>)</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="কার্ট ও চেকআউট">
+<div class="dhead"><h3>আপনার অর্ডার</h3><button class="x" id="closeCart" aria-label="বন্ধ করুন">✕</button></div>
+<div id="cartItems"></div>
+<form id="orderForm" novalidate>
+<div class="field"><label>ডেলিভারি এলাকা</label>
+<div class="radios">
+<div class="radio on" data-area="inside" tabindex="0"><b>মিরপুরের ভিতরে</b>চার্জ ৳40 • ৩৫–৪৫ মিনিট</div>
+<div class="radio" data-area="outside" tabindex="0"><b>ঢাকার অন্য এলাকা</b>চার্জ ৳80 • ৬০–৯০ মিনিট</div>
+</div></div>
+<div class="field"><label for="promo">প্রোমো কোড (থাকলে)</label>
+<div class="promorow"><input id="promo" placeholder="SHAD15" autocomplete="off"><button type="button" id="applyPromo">Apply</button></div>
+<span class="err" id="promoErr"></span></div>
+<div class="field" id="f-name"><label for="name">আপনার নাম *</label><input id="name" placeholder="যেমন: ফারহানা রহমান" autocomplete="name"><span class="err">সঠিক নাম লিখুন (কমপক্ষে ৩ অক্ষর)</span></div>
+<div class="field" id="f-phone"><label for="phone">মোবাইল নম্বর *</label><input id="phone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel"><span class="err">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)</span></div>
+<div class="field" id="f-addr"><label for="addr">সম্পূর্ণ ঠিকানা *</label><textarea id="addr" rows="2" placeholder="বাসা/হোল্ডিং, রোড, ব্লক, এলাকা"></textarea><span class="err">ডেলিভারির জন্য বিস্তারিত ঠিকানা লিখুন</span></div>
+<div class="field"><label for="note">নোট (ঐচ্ছিক)</label><input id="note" placeholder="যেমন: ঝাল কম দেবেন, ধনেপাতা ছাড়া"></div>
+<div class="sum" id="summary"></div>
+<button class="btn btn-p place" type="submit" id="placeBtn">COD-তে অর্ডার করুন</button>
+<p class="codnote">অগ্রিম টাকা লাগবে না — খাবার হাতে পেয়ে ডেলিভারি ম্যানকে টাকা দিন।</p>
+</form>
+<div class="success" id="success"></div>
+</aside>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const WA="8801323579979", FREE_OVER=800, FEES={inside:40,outside:80};
+const CATS=[["all","সব পদ"],["biryani","বিরিয়ানি ও ভাত"],["grill","কাবাব ও গ্রিল"],["fish","মাছ ও কারি"],["sweet","ডেজার্ট ও পানীয়"]];
+let DISHES=[
+{id:1,name:"স্পেশাল কাচ্চি বিরিয়ানি",cat:"biryani",price:380,old:450,rate:4.9,rev:842,icon:"pot",hue:["#f6c453","#c2410c"],spice:2,time:"৪০ মিনিট",serves:"১ জন",desc:"খাসির মাংস, বাসমতি চাল আর জাফরান — দমে রান্না, আলুসহ।",feats:["খাসির রানের মাংস ২ পিস","বাসমতি চাল, খাঁটি ঘি ও জাফরান","সাথে সালাদ ও বোরহানি (ছোট)","ঝাল মাঝারি — কম চাইলে নোটে লিখুন"]},
+{id:2,name:"চিকেন তেহারি",cat:"biryani",price:260,old:300,rate:4.8,rev:631,icon:"rice",hue:["#f2c14e","#e8930c"],spice:2,time:"৩৫ মিনিট",serves:"১ জন",desc:"পুরান ঢাকার স্টাইলে সরিষার তেলে রান্না, লেবু আর কাঁচা মরিচসহ।",feats:["দেশি মুরগির মাংস","সরিষার তেলের আসল ঘ্রাণ","সাথে সালাদ ও লেবু"]},
+{id:3,name:"বিফ শিক কাবাব (৪ পিস)",cat:"grill",price:340,old:400,rate:4.9,rev:518,icon:"skewer",hue:["#c2410c","#7c2d12"],spice:3,time:"৩০ মিনিট",serves:"১–২ জন",desc:"কয়লার আগুনে সেঁকা, ধোঁয়ার গন্ধসহ। সাথে পেঁয়াজ ও পুদিনা চাটনি।",feats:["গরুর কিমা, নিজস্ব মশলা","কয়লায় সরাসরি সেঁকা","পুদিনা-ধনেপাতার চাটনি ফ্রি"]},
+{id:4,name:"চিকেন টিক্কা (হাফ)",cat:"grill",price:320,old:380,rate:4.7,rev:447,icon:"grill",hue:["#e8930c","#9a3412"],spice:3,time:"৩৫ মিনিট",serves:"২ জন",desc:"দই-মশলায় ম্যারিনেট করে তন্দুরে পোড়ানো, নান দিয়ে জমে যাবে।",feats:["রাতভর ম্যারিনেশন","তন্দুরে রান্না, স্মোকি ফ্লেভার","২টি বাটার নান যোগ করা যায়"]},
+{id:5,name:"সরিষা ইলিশ",cat:"fish",price:520,old:600,rate:5.0,rev:389,icon:"fish",hue:["#7fb3c8","#1e4d3b"],spice:2,time:"৪৫ মিনিট",serves:"১ জন",desc:"পদ্মার ইলিশ, সরিষা বাটা আর কাঁচা মরিচ — ভাতের সাথে স্বর্গ।",feats:["পদ্মার তাজা ইলিশ ১ পিস (বড়)","সরিষা ও কাঁচা মরিচের ঝোল","সাদা ভাত আলাদা অর্ডার করুন"]},
+{id:6,name:"রুই মাছের ঝোল + ভাত",cat:"fish",price:290,old:340,rate:4.6,rev:356,icon:"fish2",hue:["#a8c686","#1e4d3b"],spice:1,time:"৩৫ মিনিট",serves:"১ জন",desc:"ঘরোয়া স্টাইলে পাতলা ঝোল, আলু-টমেটো দিয়ে। হালকা ও স্বাস্থ্যকর।",feats:["বড় রুইয়ের পেটি ১ পিস","সাথে সাদা ভাত ও ডাল","ঝাল হালকা, বাচ্চাদেরও চলবে"]},
+{id:7,name:"মোরগ পোলাও",cat:"biryani",price:330,old:390,rate:4.8,rev:502,icon:"pot",hue:["#f6c453","#9a3412"],spice:1,time:"৪০ মিনিট",serves:"১ জন",desc:"ঘিয়ে রান্না পোলাও, মুরগির রোস্ট আর ডিম — বিয়েবাড়ির স্বাদ।",feats:["মুরগির রোস্ট ১ পিস + ডিম","খাঁটি ঘির পোলাও","সাথে সালাদ ও জর্দা (ছোট)"]},
+{id:8,name:"ফিরনি ও বোরহানি কম্বো",cat:"sweet",price:150,old:190,rate:4.9,rev:428,icon:"dessert",hue:["#f9d976","#e8930c"],spice:0,time:"১৫ মিনিট",serves:"১ জন",desc:"মাটির বাটির ফিরনি আর ঠান্ডা বোরহানি — ভারী খাবারের পর পারফেক্ট।",feats:["মাটির বাটিতে জমানো ফিরনি","বোরহানি ২৫০ মিলি","কম মিষ্টি চাইলে নোটে লিখুন"]},
+{id:99,name:"পারিবারিক সেট মেনু (৪ জন)",cat:"biryani",price:2199,old:2600,rate:5.0,rev:214,icon:"pot",hue:["#1e4d3b","#e8930c"],spice:2,time:"৪৫ মিনিট",serves:"৪ জন",desc:"কাচ্চি, রোস্ট, বোরহানি ও ফিরনি — পুরো পরিবারের এক অর্ডার।",feats:["কাচ্চি বিরিয়ানি ৪ জনের","চিকেন রোস্ট × ৪, বোরহানি ১ লিটার","জর্দা/ফিরনি × ৪","ডেলিভারি সম্পূর্ণ ফ্রি"],hidden:true}
+];
+const REVIEWS=[
+["ফারহানা রহমান","মিরপুর ১০",5,"কাচ্চিটা সত্যিই পুরান ঢাকার মতো। মাংস নরম, আলুতে মশলা ঢুকেছে, আর খাবার এসেছে ধোঁয়া ওঠা গরম। এখন প্রতি শুক্রবার আমাদের বাসায় স্বাদঘর।","#c2410c"],
+["মাহমুদুল হাসান","কাজীপাড়া",5,"অফিসের ১২ জনের লাঞ্চ অর্ডার করেছিলাম। সময়মতো পৌঁছেছে, প্রতিটা প্যাকেটে নাম লেখা ছিল। এমন যত্ন অনলাইন অর্ডারে আগে পাইনি।","#1e4d3b"],
+["শারমিন আক্তার","পল্লবী",4,"ইলিশটা তাজা ছিল, সরিষার ঝাঁঝ ঠিকঠাক। শুধু ডেলিভারি ৫০ মিনিট লেগেছে বৃষ্টির জন্য। স্বাদের জন্য আবার অর্ডার করব।","#e8930c"],
+["তৌহিদুর রহমান","মিরপুর ১",5,"আম্মা অসুস্থ থাকায় হালকা খাবার দরকার ছিল। নোটে লিখেছিলাম ঝাল ছাড়া — ঠিক সেভাবেই পাঠিয়েছে, সাথে ফোন করে জিজ্ঞেসও করেছে।","#9a3412"],
+["নাজনীন সুলতানা","শেওড়াপাড়া",5,"সেট মেনু দিয়ে মেহমান আপ্যায়ন করলাম, সবাই ভেবেছে নিজে রেঁধেছি। দাম অনুযায়ী পরিমাণও বেশি। ফিরনিটা অসাধারণ!","#7c2d12"]];
+const FAQS=[
+["ডেলিভারি পেতে কতক্ষণ লাগবে?","মিরপুরের ভিতরে সাধারণত ৩৫–৪৫ মিনিট, ঢাকার অন্য এলাকায় ৬০–৯০ মিনিট। অর্ডারের পর রান্না শুরু হয় বলে একটু সময় লাগে — তবে খাবার গরমই পাবেন।"],
+["ক্যাশ অন ডেলিভারি কীভাবে কাজ করে?","অর্ডারের সময় টাকা লাগবে না। খাবার হাতে পেয়ে প্যাকেট দেখে ডেলিভারি ম্যানকে নগদ বা বিকাশে টাকা দিন।"],
+["ঝাল কম-বেশি করা যাবে?","অবশ্যই। অর্ডারের নোটে লিখে দিন — ঝাল ছাড়া, কম ঝাল, ধনেপাতা ছাড়া, যেভাবে চান। বাচ্চা বা বয়স্কদের জন্য আলাদা করে রান্না করি।"],
+["বড় অর্ডার বা ক্যাটারিং করা যাবে?","হ্যাঁ, ২০–২০০ জনের অফিস লাঞ্চ, জন্মদিন বা মেহমানদারির অর্ডার নিই। অন্তত একদিন আগে WhatsApp-এ জানালে মেনু ও দাম ঠিক করে দেব।"],
+["ডেলিভারি চার্জ কত?","মিরপুরের ভিতরে ৳40, ঢাকার অন্য এলাকায় ৳80। ৳800 বা তার বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি।"]];
+let cart={},area="inside",cat="all",promoOff=0,fav=new Set();
+const $=s=>document.querySelector(s),fmt=n=>"৳"+n.toLocaleString("en-IN");
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+function dishSVG(p,s=118){const[a,b]=p.hue,id="d"+p.id+Math.random().toString(36).slice(2,7);
+const plate=`<circle cx="80" cy="84" r="62" fill="#fffaf0" stroke="${b}" stroke-width="3"/><circle cx="80" cy="84" r="47" fill="none" stroke="${a}" stroke-width="2" stroke-dasharray="4 6"/>`;
+const paths={
+pot:`${plate}<ellipse cx="80" cy="76" rx="42" ry="17" fill="url(#${id})"/><path d="M38 76h84c0 26-18 44-42 44S38 102 38 76z" fill="${b}"/><g class="steam" stroke="${b}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".75"><path d="M62 48c-6-8 6-12 0-20"/><path d="M80 46c-6-8 6-12 0-20"/><path d="M98 48c-6-8 6-12 0-20"/></g><circle cx="64" cy="72" r="4" fill="#1e4d3b"/><circle cx="94" cy="70" r="4" fill="#c2410c"/>`,
+rice:`${plate}<path d="M42 96c6-26 20-40 38-40s32 14 38 40z" fill="url(#${id})"/><circle cx="64" cy="74" r="5" fill="#c2410c"/><circle cx="92" cy="66" r="5" fill="#1e4d3b"/><circle cx="82" cy="84" r="4" fill="#e8930c"/><path d="M40 100h80" stroke="${b}" stroke-width="5" stroke-linecap="round"/>`,
+skewer:`${plate}<path d="M34 122 122 36" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<rect x="${52+i*17}" y="${86-i*17}" width="24" height="19" rx="7" transform="rotate(-42 ${64+i*17} ${95-i*17})" fill="url(#${id})"/>`).join("")}<circle cx="46" cy="112" r="7" fill="#1e4d3b"/><circle cx="118" cy="112" r="7" fill="#c2410c"/>`,
+grill:`${plate}<ellipse cx="80" cy="86" rx="40" ry="27" fill="url(#${id})"/><path d="M56 70l10 30M80 64v42M104 70l-10 30" stroke="#7c2d12" stroke-width="5" stroke-linecap="round" opacity=".65"/><circle cx="118" cy="58" r="9" fill="#f6c453"/>`,
+fish:`${plate}<path d="M28 84c16-20 38-28 58-20l26-16c-2 14-2 22 0 36l-26-14c-20 8-42 0-58 14z" fill="url(#${id})" transform="translate(0,10)"/><circle cx="52" cy="82" r="4.5" fill="#2b1a12"/><path d="M70 66c6 10 6 22 0 32" stroke="#fffaf0" stroke-width="4" fill="none" opacity=".7"/>`,
+fish2:`${plate}<path d="M28 84c16-20 38-28 58-20l26-16c-2 14-2 22 0 36l-26-14c-20 8-42 0-58 14z" fill="url(#${id})" transform="translate(0,10)"/><circle cx="52" cy="82" r="4.5" fill="#2b1a12"/><circle cx="112" cy="112" r="8" fill="#e8930c"/><circle cx="46" cy="114" r="7" fill="#c2410c"/>`,
+dessert:`${plate}<path d="M48 66h64l-8 48H56z" fill="url(#${id})"/><ellipse cx="80" cy="66" rx="32" ry="10" fill="#fff7e0"/><circle cx="80" cy="60" r="7" fill="#c2410c"/><path d="M104 44l16-18" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>`};
+return `<svg width="${s}" height="${s}" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${paths[p.icon]||paths.pot}</svg>`}
+/* ticker + chips + gallery */
+const words=["প্রতিদিন তাজা বাজার","অর্ডারের পর রান্না","ক্যাশ অন ডেলিভারি","৳800+ অর্ডারে ফ্রি ডেলিভারি","মিরপুরে ৩৫ মিনিটে"];
+$("#ttrack").innerHTML=words.concat(words).map(w=>`<span><b>◆</b> ${w}</span>`).join("");
+$("#chips").innerHTML=CATS.map(([k,v])=>`<button class="chip${k==="all"?" on":""}" data-chip="${k}">${v}</button>`).join("");
+function setCat(k){cat=k;document.querySelectorAll("[data-chip]").forEach(c=>c.classList.toggle("on",c.dataset.chip===k));render()}
+document.querySelectorAll("[data-chip]").forEach(c=>c.onclick=()=>setCat(c.dataset.chip));
+const gal=[[1,"কাচ্চি বিরিয়ানি","linear-gradient(150deg,#fbe3ae,#f2c14e)"],[3,"কয়লার কাবাব","linear-gradient(150deg,#f6c9a8,#e08a4c)"],[5,"সরিষা ইলিশ","linear-gradient(150deg,#cfe4d8,#8fbf9f)"],[8,"ফিরনি ও বোরহানি","linear-gradient(150deg,#fdeec9,#f6c453)"]];
+$("#gallery").innerHTML=gal.map(g=>{const p=DISHES.find(d=>d.id===g[0]);return `<div class="gtile reveal" style="background:${g[2]}">${p.id===1?`<img src="img-biryani.jpg" alt="${p.name}" loading="lazy">`:dishSVG(p,132)}<span>${g[1]}</span></div>`}).join("");
+/* menu render */
+function render(){
+ const q=$("#q").value.trim().toLowerCase(),sort=$("#sort").value;
+ let list=DISHES.filter(p=>!p.hidden&&(cat==="all"||p.cat===cat)&&(p.name+" "+p.desc).toLowerCase().includes(q));
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rate")list.sort((a,b)=>b.rate-a.rate);if(sort==="pop")list.sort((a,b)=>b.rev-a.rev);
+ const catName=k=>CATS.find(c=>c[0]===k)[1];
+ $("#grid").innerHTML=list.length?list.map(p=>{const off=Math.round((1-p.price/p.old)*100);return `
+ <article class="dish">
+  <div class="plate" style="background:radial-gradient(250px 180px at 50% 0%,${p.hue[0]}55,transparent),linear-gradient(165deg,#fdf0d5,#f7e3ba)">
+   ${off>0?`<span class="badge2">-${off}% ছাড়</span>`:""}
+   <button class="fav${fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="পছন্দের তালিকায় রাখুন">${fav.has(p.id)?"♥":"♡"}</button>
+   ${p.photo?`<img src="${p.photo}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:dishSVG(p,132)}</div>
+  <div class="dbody"><span class="tag">${catName(p.cat)}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+   <div class="meta"><span class="rate">★ ${p.rate} (${p.rev})</span><span>⏱ ${p.time}</span>${p.spice?`<span class="spice" title="ঝালের মাত্রা">${"●".repeat(p.spice)}<span style="opacity:.3">${"●".repeat(3-p.spice)}</span></span>`:'<span style="color:var(--green);font-weight:700">মিষ্টি</span>'}</div>
+   <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:""}<span class="serves">${p.serves}</span></div>
+   <button class="add" data-add="${p.id}">কার্টে যোগ করুন</button>
+   <button class="quick" data-quick="${p.id}">কী কী আছে দেখুন →</button>
+  </div></article>`}).join("")
+ :`<div class="empty"><b style="font-size:18px">এই পদটি আজ মেনুতে নেই</b><br>অন্য নামে খুঁজে দেখুন, অথবা ক্যাটাগরি বদলে নিন।</div>`;
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(+b.dataset.add));
+ document.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>quick(+b.dataset.quick));
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const id=+b.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);toast(fav.has(id)?"পছন্দের তালিকায় যোগ হয়েছে ♥":"পছন্দের তালিকা থেকে সরানো হয়েছে");render()});
+}
+$("#q").addEventListener("input",render);$("#sort").addEventListener("change",render);
+function quick(id){const p=DISHES.find(x=>x.id===id);
+ $("#mbox").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:14px">
+ <div><span class="tag" style="color:var(--terra);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700">${CATS.find(c=>c[0]===p.cat)[1]}</span>
+ <h3 class="serif" style="margin:4px 0;font-size:27px">${p.name}</h3>
+ <div class="meta"><span class="rate">★ ${p.rate} (${p.rev} রিভিউ)</span><span>⏱ ${p.time}</span><span>${p.serves}</span></div></div>
+ <button class="x" onclick="closeModal()" aria-label="বন্ধ করুন">✕</button></div>
+ <div style="text-align:center;padding:12px 0 2px;background:radial-gradient(300px 190px at 50% 0%,${p.hue[0]}44,transparent);border-radius:20px">${dishSVG(p,158)}</div>
+ <p style="color:var(--mut)">${p.desc}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join("")}</ul>
+ <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:""}</div>
+ <button class="btn btn-p" style="width:100%;justify-content:center" onclick="add(${p.id});closeModal()">কার্টে যোগ করুন — ${fmt(p.price)}</button>
+ <p class="codnote">COD উপলব্ধ • গরম ডেলিভারি • ঝাল কম-বেশি নোটে লিখুন</p>`;
+ $("#modal").classList.add("on");$("#overlay").classList.add("on")}
+function closeModal(){$("#modal").classList.remove("on");if(!$("#drawer").classList.contains("on"))$("#overlay").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+/* cart */
+function add(id){cart[id]=(cart[id]||0)+1;syncCart();const p=DISHES.find(x=>x.id===id);toast(p.name+" কার্টে যোগ হয়েছে");
+ const b=$("#badge");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}
+$("#addSet").onclick=()=>{add(99);openDrawer()};
+function totals(){let sub=0,count=0;for(const[id,q]of Object.entries(cart)){const p=DISHES.find(x=>x.id==id);sub+=p.price*q;count+=q}
+ const disc=Math.min(Math.round(sub*promoOff),300);
+ const fee=sub===0?0:(sub-disc>=FREE_OVER?0:FEES[area]);
+ return{sub,disc,fee,total:sub-disc+fee,count}}
+function syncCart(){const t=totals();$("#badge").textContent=t.count;$("#badge2").textContent=t.count;
+ const box=$("#cartItems");
+ if(!t.count){box.innerHTML=`<div class="empty" style="margin:16px 0">কার্ট খালি, পেটও খালি।<br><a href="#menu" id="goMenu" style="color:var(--terra);font-weight:700">মেনু থেকে পছন্দের পদ যোগ করুন →</a></div>`;
+  const g=$("#goMenu");if(g)g.onclick=closeDrawer;}
+ else box.innerHTML=Object.entries(cart).map(([id,q])=>{const p=DISHES.find(x=>x.id==id);return `
+  <div class="citem"><div class="th" style="background:linear-gradient(150deg,${p.hue[0]}44,${p.hue[1]}33)">${dishSVG(p,48)}</div>
+  <div style="flex:1"><b>${p.name}</b><span class="p">${fmt(p.price*q)}</span>${q>1?` <span style="color:var(--mut);font-size:13px">(${fmt(p.price)} × ${q})</span>`:""}
+  <div><span class="qty"><button type="button" data-dec="${id}" aria-label="কমান">−</button><b>${q}</b><button type="button" data-inc="${id}" aria-label="বাড়ান">+</button></span>
+  <button type="button" class="rm" data-rm="${id}">সরিয়ে ফেলুন</button></div></div></div>`}).join("");
+ document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[b.dataset.inc]++;syncCart()});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const id=b.dataset.dec;cart[id]--;if(cart[id]<=0)delete cart[id];syncCart()});
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{delete cart[b.dataset.rm];syncCart()});
+ $("#summary").innerHTML=`
+  <div><span>সাবটোটাল (${t.count}টি আইটেম)</span><span>${fmt(t.sub)}</span></div>
+  ${t.disc?`<div><span>প্রোমো ছাড় (SHAD15)</span><span class="free">−${fmt(t.disc)}</span></div>`:""}
+  <div><span>ডেলিভারি চার্জ</span>${t.fee===0&&t.sub?'<span class="free">ফ্রি</span>':`<span>${fmt(t.fee)}</span>`}</div>
+  ${t.sub&&t.sub-t.disc<FREE_OVER?`<div style="font-size:13px"><span>আর ${fmt(FREE_OVER-(t.sub-t.disc))} অর্ডারেই ডেলিভারি ফ্রি</span></div>`:""}
+  <div class="tot"><span>সর্বমোট (COD)</span><span>${fmt(t.total)}</span></div>`;
+ $("#placeBtn").textContent=t.count?`COD-তে অর্ডার করুন — ${fmt(t.total)}`:"আগে কার্টে খাবার যোগ করুন";
+}
+document.querySelectorAll(".radio").forEach(r=>{const pick=()=>{area=r.dataset.area;document.querySelectorAll(".radio").forEach(x=>x.classList.toggle("on",x===r));syncCart()};
+ r.onclick=pick;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});
+$("#applyPromo").onclick=()=>{const v=$("#promo").value.trim().toUpperCase(),e=$("#promoErr");
+ if(v==="SHAD15"){promoOff=.15;e.style.display="none";toast("প্রোমো প্রয়োগ হয়েছে — ১৫% ছাড়")}
+ else{promoOff=0;e.textContent="এই কোডটি সঠিক নয়। আজকের কোড: SHAD15";e.style.display="block"}
+ syncCart()};
+$("#promoCopy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText("SHAD15");toast("কোড কপি হয়েছে: SHAD15")};
+function openDrawer(){$("#drawer").classList.add("on");$("#overlay").classList.add("on");document.body.style.overflow="hidden"}
+function closeDrawer(){$("#drawer").classList.remove("on");$("#overlay").classList.remove("on");document.body.style.overflow=""}
+$("#openCart").onclick=openDrawer;$("#openCart2").onclick=openDrawer;$("#closeCart").onclick=closeDrawer;
+$("#overlay").onclick=()=>{closeDrawer();closeModal()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeModal()}});
+/* order + validation + sheet demo */
+function mark(id,ok){$("#f-"+id).classList.toggle("bad",!ok);return ok}
+["name","phone","addr"].forEach(id=>$("#"+id).addEventListener("input",()=>$("#f-"+id).classList.remove("bad")));
+$("#orderForm").addEventListener("submit",e=>{e.preventDefault();const t=totals();
+ if(!t.count){toast("আগে কার্টে অন্তত একটি পদ যোগ করুন");return}
+ const name=$("#name").value.trim();
+ const phone=$("#phone").value.replace(/[\s-]/g,"").replace(/^\+?88/,"");
+ const addr=$("#addr").value.trim(),note=$("#note").value.trim();
+ const ok=[mark("name",name.length>=3),mark("phone",/^01[3-9]\d{8}$/.test(phone)),mark("addr",addr.length>=10)].every(Boolean);
+ if(!ok){toast("লাল ঘরগুলো ঠিক করে আবার চেষ্টা করুন");const bad=document.querySelector(".field.bad input,.field.bad textarea");if(bad)bad.focus();return}
+ const oid="SG-"+Date.now().toString().slice(-6);
+ const items=Object.entries(cart).map(([id,q])=>{const p=DISHES.find(x=>x.id==id);return `${p.name} ×${q}`}).join(", ");
+ const areaTxt=area==="inside"?"মিরপুরের ভিতরে":"ঢাকার অন্য এলাকা";
+ const msg=`আসসালামু আলাইকুম! স্বাদঘর থেকে খাবার অর্ডার করতে চাই।\nঅর্ডার নং: ${oid}\nখাবার: ${items}\nসাবটোটাল: ${fmt(t.sub)}${t.disc?`\nছাড়: -${fmt(t.disc)}`:""}\nডেলিভারি (${areaTxt}): ${t.fee?fmt(t.fee):"ফ্রি"}\nসর্বমোট (COD): ${fmt(t.total)}\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}${note?`\nনোট: ${note}`:""}`;
+ const now=new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+ const s=$("#success");s.classList.add("on");
+ if(window.POSSync&&POSSync.api){POSSync.placeOrder({customer:name,phone,address:addr,note:note+(areaTxt?" | "+areaTxt:""),items:Object.entries(cart).map(([id,q])=>{const p=DISHES.find(x=>x.id==id);return{id:p.posId||p.id,name:p.name,portion:p.portion||"full",qty:q}})}).then(()=>{const h=s.querySelector("h3, b");if(h)h.textContent="✅ অর্ডার POS-এ পৌঁছেছে — রেস্টুরেন্ট confirm করবে";}).catch(()=>{const h=s.querySelector("h3, b");if(h)h.textContent="POS-এ পৌঁছায়নি — নিচের WhatsApp বাটনে পাঠান";});}
+ s.innerHTML=`<h4>✓ অর্ডার তৈরি হয়েছে — ${oid}</h4>
+ <p>এটি ডেমো: লাইভ সাইটে এই অর্ডারটি সরাসরি আপনার <b>Google Sheet</b>-এ এক সারি হয়ে জমা হবে, আর নিচের বাটনে একই অর্ডার WhatsApp-এ আপনার নম্বরে চলে যাবে — রান্নাঘর সঙ্গে সঙ্গে কাজ শুরু করতে পারবে।</p>
+ <div class="sheet"><table><tr><th>সময়</th><th>অর্ডার নং</th><th>নাম</th><th>মোবাইল</th><th>খাবার</th><th>মোট (COD)</th><th>স্ট্যাটাস</th></tr>
+ <tr><td>${now}</td><td>${oid}</td><td>${name}</td><td>${phone}</td><td>${items}</td><td>${fmt(t.total)}</td><td>Pending</td></tr></table></div>
+ <a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">WhatsApp-এ অর্ডারটি পাঠান</a>
+ <button type="button" class="copy" id="copyOrder">অর্ডারের বিবরণ কপি করুন</button>
+ <p style="margin:12px 0 0;color:var(--mut);font-size:13px">লাইভ সেটআপ: Google Form/Sheet-এর webhook এই ফর্মের সঙ্গে যুক্ত করলেই প্রতিটি অর্ডার শিটে জমা হবে — আপনি শুধু শিট খুলে Pending অর্ডারগুলো রান্নাঘরে পাঠাবেন।</p>`;
+ $("#copyOrder").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(msg);toast("অর্ডারের বিবরণ কপি হয়েছে")};
+ s.scrollIntoView({behavior:"smooth",block:"nearest"});
+ toast("অর্ডার তৈরি — WhatsApp বাটনে পাঠিয়ে দিন");
+});
+/* reviews + faq */
+$("#revtrack").innerHTML=REVIEWS.map(r=>`<article class="rev"><div class="rate">${stars(r[2])}</div><p>${r[3]}</p>
+<div class="person"><span class="ava" style="background:${r[4]}">${r[0][0]}</span><div><b>${r[0]}</b><span>${r[1]} • নিয়মিত কাস্টমার</span></div></div></article>`).join("");
+$("#revNext").onclick=()=>$("#revtrack").scrollBy({left:380,behavior:"smooth"});
+$("#revPrev").onclick=()=>$("#revtrack").scrollBy({left:-380,behavior:"smooth"});
+$("#faqBox").innerHTML=FAQS.map(f=>`<div class="qa"><button type="button">${f[0]}<span class="pm">+</span></button><div class="ans"><p>${f[1]}</p></div></div>`).join("");
+document.querySelectorAll(".qa").forEach(qa=>{qa.querySelector("button").onclick=()=>{const open=qa.classList.contains("open");
+ document.querySelectorAll(".qa").forEach(x=>{x.classList.remove("open");x.querySelector(".ans").style.maxHeight=0});
+ if(!open){qa.classList.add("open");const a=qa.querySelector(".ans");a.style.maxHeight=a.scrollHeight+"px"}}});
+/* open-now + countdown */
+(function(){const h=new Date().getHours()+new Date().getMinutes()/60;
+ $("#openTxt").textContent=(h>=11&&h<23)?"এখন খোলা আছে — অর্ডার নিচ্ছি":"এখন বন্ধ — সকাল ১১টায় খুলবে"})() ;
+function tick(){const now=new Date(),end=new Date(now);end.setHours(23,0,0,0);if(end<now)end.setDate(end.getDate()+1);
+ let d=Math.max(0,Math.floor((end-now)/1000));const p=n=>String(n).padStart(2,"0");
+ $("#ch").textContent=p(Math.floor(d/3600));$("#cm").textContent=p(Math.floor(d%3600/60));$("#cs").textContent=p(d%60)}
+tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.querySelectorAll("[data-count]").forEach(el=>{const target=+el.dataset.count;let cur=0;const step=target/55;
+ const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}el.textContent=Math.floor(cur).toLocaleString("en-IN")+"+"},28)});
+let toastTimer;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2600)}
+render();syncCart();
+</script><script>
+/* ===== POS automated system sync (2026-12-30) =====
+   Existing website connected to Restaurant POS / server.
+   API link format (Apps Script today, server later — config-only):
+   <base>?action=menu&code=<shop>&key=<key>  (server: /restaurant/website?...)
+   Menu: GET base?action=menu&code&key -> {ok,menu:{restaurant,deliveryCharge,freeDeliveryAbove,whatsapp,items:[{id,name,cat,time,photo,portions}]}}
+   Order: POST base {action:'placeOrder',code,key,order:{clientOrderId,customer,phone,address,note,items:[{id,name,portion,qty}]}} — server reprices.
+   Polling refresh, NOT real-time push. No link/offline = built-in demo menu. */
+window.POSSync=(function(){
+ const KEY='pos_api_link_'+location.pathname.split('/').pop();
+ function parse(link){try{const u=new URL(link);const code=u.searchParams.get('code'),key=u.searchParams.get('key');
+  if(!code||!key)return null;return{base:u.origin+u.pathname,code,key,raw:link}}catch(e){return null}}
+ function getLink(){const q=new URLSearchParams(location.search).get('api');
+  if(q&&parse(q)){try{localStorage.setItem(KEY,q)}catch(e){}return q}
+  try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+ let api=parse(getLink()),statusEl=null,timer=null,onMenu=null;
+ function setStatus(t){if(statusEl)statusEl.textContent=t;
+  document.querySelectorAll('[data-pos-status]').forEach(e=>e.textContent=t)}
+ async function fetchMenu(){
+  if(!api){setStatus('Demo menu — POS connect করলে live menu আসবে');return null}
+  const r=await fetch(api.base+'?action=menu&code='+encodeURIComponent(api.code)+'&key='+encodeURIComponent(api.key));
+  const d=await r.json();if(!d.ok)throw new Error(d.error||'menu_failed');
+  setStatus('● Live menu — POS থেকে sync হয়েছে '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
+  return d.menu}
+ async function refresh(){try{const m=await fetchMenu();if(m&&onMenu)onMenu(m);return m}
+  catch(e){setStatus('POS sync হয়নি — demo menu দেখাচ্ছে');return null}}
+ async function placeOrder(order){
+  if(!api)throw new Error('no_api');
+  order.clientOrderId=order.clientOrderId||('web-'+Date.now()+'-'+Math.random().toString(36).slice(2,8));
+  const r=await fetch(api.base,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({action:'placeOrder',code:api.code,key:api.key,order})});
+  const d=await r.json();if(!d.ok)throw new Error(d.error||'order_failed');return d}
+ function mountAdmin(anchor){
+  const box=document.createElement('section');box.id='pos-connect';
+  box.style.cssText='padding:26px 0;background:#171717;color:#eee';
+  box.innerHTML='<div style="width:min(1160px,92%);margin:auto"><b>🔗 POS Connect</b> '+
+   '<span data-pos-status style="opacity:.8;font-size:13px"></span>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+
+   '<input id="posLink" placeholder="POS API link বসান (…?action=menu&code=…&key=…)" style="flex:1;min-width:240px;padding:12px;border-radius:12px;border:1px solid #444;background:#fff;color:#222">'+
+   '<button id="posSave" style="padding:12px 20px;border-radius:999px;border:0;font-weight:800;cursor:pointer">Connect & test</button>'+
+   '<button id="posClear" style="padding:12px 16px;border-radius:999px;border:1px solid #555;background:none;color:#eee;cursor:pointer">Disconnect</button></div>'+
+   '<p style="opacity:.7;font-size:13px;margin:8px 0 0">Restaurant POS-এর Website API থেকে link copy করে বসান। Menu/দাম POS থেকে আসবে, order সরাসরি POS-এ যাবে। Sync polling-এ হয়, real-time push নয়।</p></div>';
+  (anchor||document.body).appendChild(box);
+  const inp=box.querySelector('#posLink');inp.value=getLink();
+  box.querySelector('#posSave').onclick=async()=>{const p=parse(inp.value.trim());
+   if(!p){setStatus('Link ঠিক নেই — POS থেকে আবার copy করুন');return}
+   api=p;try{localStorage.setItem(KEY,inp.value.trim())}catch(e){}
+   setStatus('Connect হচ্ছে…');const m=await refresh();
+   if(m)setStatus('✅ Connected — live menu চলছে');};
+  box.querySelector('#posClear').onclick=()=>{api=null;inp.value='';
+   try{localStorage.removeItem(KEY)}catch(e){}setStatus('Demo menu — POS connect করা নেই');
+   if(onMenu)onMenu(null)};
+  setStatus(api?'POS connected — menu sync হচ্ছে…':'Demo menu — POS connect করলে live menu আসবে');
+  return box}
+ return{get api(){return api},parse,getLink,fetchMenu,refresh,placeOrder,mountAdmin,setStatus,
+  start(cb){onMenu=cb;refresh();clearInterval(timer);timer=setInterval(refresh,60000)}};
+})();
+
+(function(){const DEMO=DISHES.slice();
+ const catMap={'বিরিয়ানি ও ভাত':'biryani','কাবাব ও গ্রিল':'grill','মাছ ও কারি':'fish','ডেজার্ট ও পানীয়':'sweet'};
+ POSSync.mountAdmin(document.querySelector('footer')?document.body:null);
+ POSSync.start(menu=>{
+  if(!menu){DISHES=DEMO.slice();render();return}
+  if(menu.deliveryCharge!=null){FEES.inside=menu.deliveryCharge;FEES.outside=menu.deliveryCharge}
+  DISHES=menu.items.map((i,x)=>{const pr=i.portions||{};const portion=pr.full>0?'full':(pr.half>0?'half':'quarter');
+   return{id:1000+x,posId:i.id,portion,name:i.name,cat:catMap[i.cat]||'biryani',price:pr[portion]||i.price||0,old:pr[portion]||i.price||0,
+   rate:5,rev:0,icon:'pot',hue:['#f6c453','#c2410c'],spice:1,time:(i.time||30)+' মিনিট',serves:portion==='full'?'১ জন':portion,photo:i.photo||'',
+   desc:i.desc||'POS থেকে live menu — দাম ও availability রেস্টুরেন্ট থেকেই update হয়।',feats:[i.cat||'Live menu']}});
+  render();syncCart();
+ });
+})();
+</script></body></html>
